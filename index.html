@@ -1,0 +1,4097 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color"
+      content="#05070a">
+
+<meta name="description"
+      content="Jotinha CyberLab - laboratório educacional de programação e cibersegurança">
+
+<title>Jotinha CyberLab</title>
+
+<style>
+
+/* =========================================================
+   JOTINHA CYBERLAB
+   DESIGN SYSTEM
+========================================================= */
+
+:root{
+
+    --bg:#030609;
+    --bg2:#070b0f;
+
+    --panel:#0a1015;
+    --panel2:#0d151b;
+
+    --border:#1a2931;
+    --border2:#244038;
+
+    --green:#00ff88;
+    --green2:#00c968;
+
+    --cyan:#00d9ff;
+    --blue:#4ea1ff;
+
+    --yellow:#ffd166;
+    --red:#ff5577;
+
+    --white:#f3f7f5;
+    --text:#d8e2df;
+    --muted:#7e8e95;
+    --muted2:#53636a;
+
+    --shadow:0 20px 70px rgba(0,0,0,.45);
+
+    --radius:16px;
+}
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:
+
+        radial-gradient(
+            circle at 85% 0%,
+            rgba(0,255,136,.09),
+            transparent 28%
+        ),
+
+        radial-gradient(
+            circle at 5% 35%,
+            rgba(0,217,255,.035),
+            transparent 25%
+        ),
+
+        var(--bg);
+
+    color:var(--white);
+
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    overflow-x:hidden;
+}
+
+button,
+input{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+a{
+    color:inherit;
+}
+
+::selection{
+    background:var(--green);
+    color:#00150b;
+}
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-track{
+    background:#030609;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#1b3b2d;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:var(--green);
+}
+
+/* =========================================================
+   LOADING SCREEN
+========================================================= */
+
+#loader{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:9999;
+
+    background:#030609;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex-direction:column;
+
+    transition:
+        opacity .5s ease,
+        visibility .5s ease;
+}
+
+#loader.hidden{
+
+    opacity:0;
+
+    visibility:hidden;
+}
+
+.loader-logo{
+
+    font-size:34px;
+
+    font-weight:1000;
+
+    letter-spacing:3px;
+
+    color:var(--green);
+
+    text-shadow:
+        0 0 20px rgba(0,255,136,.5);
+}
+
+.loader-text{
+
+    margin-top:15px;
+
+    color:var(--muted);
+
+    font-family:monospace;
+
+    font-size:12px;
+}
+
+.loader-bar{
+
+    width:220px;
+
+    height:4px;
+
+    background:#101a1f;
+
+    border-radius:20px;
+
+    margin-top:22px;
+
+    overflow:hidden;
+}
+
+.loader-progress{
+
+    width:0%;
+
+    height:100%;
+
+    background:var(--green);
+
+    box-shadow:
+        0 0 15px var(--green);
+
+    animation:
+        loading 1.7s forwards;
+}
+
+@keyframes loading{
+
+    0%{
+        width:0%;
+    }
+
+    100%{
+        width:100%;
+    }
+
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+header{
+
+    position:sticky;
+
+    top:0;
+
+    z-index:1000;
+
+    background:
+        rgba(3,6,9,.82);
+
+    backdrop-filter:
+        blur(18px);
+
+    border-bottom:
+        1px solid rgba(255,255,255,.06);
+}
+
+.navbar{
+
+    width:min(1200px,92%);
+
+    min-height:72px;
+
+    margin:auto;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:20px;
+}
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:11px;
+
+    text-decoration:none;
+}
+
+.logo-symbol{
+
+    width:40px;
+
+    height:40px;
+
+    display:grid;
+
+    place-items:center;
+
+    border-radius:11px;
+
+    background:var(--green);
+
+    color:#00150b;
+
+    font-weight:1000;
+
+    font-size:15px;
+
+    box-shadow:
+        0 0 25px rgba(0,255,136,.2);
+}
+
+.logo-name{
+
+    font-size:18px;
+
+    font-weight:1000;
+
+    letter-spacing:.5px;
+}
+
+.logo-name span{
+
+    color:var(--green);
+}
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+nav{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:4px;
+}
+
+nav a{
+
+    padding:10px 12px;
+
+    border-radius:8px;
+
+    text-decoration:none;
+
+    color:var(--muted);
+
+    font-size:13px;
+
+    font-weight:700;
+
+    transition:.2s;
+}
+
+nav a:hover,
+nav a.active{
+
+    color:var(--green);
+
+    background:
+        rgba(0,255,136,.06);
+}
+
+.menu-button{
+
+    display:none;
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:10px;
+
+    border:1px solid var(--border);
+
+    background:var(--panel);
+
+    color:var(--white);
+
+    font-size:20px;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+
+    width:min(1200px,92%);
+
+    margin:auto;
+
+    min-height:
+        calc(100vh - 72px);
+
+    display:grid;
+
+    grid-template-columns:
+        1.1fr .9fr;
+
+    gap:60px;
+
+    align-items:center;
+
+    padding:
+        70px 0;
+}
+
+.hero-badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:
+        7px 12px;
+
+    border:
+        1px solid
+        rgba(0,255,136,.25);
+
+    border-radius:999px;
+
+    background:
+        rgba(0,255,136,.035);
+
+    color:var(--green);
+
+    font-size:11px;
+
+    font-weight:900;
+
+    letter-spacing:1px;
+}
+
+.live-dot{
+
+    width:7px;
+
+    height:7px;
+
+    border-radius:50%;
+
+    background:var(--green);
+
+    box-shadow:
+        0 0 12px var(--green);
+
+    animation:
+        pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+
+    50%{
+        opacity:.35;
+    }
+
+}
+
+.hero h1{
+
+    font-size:
+        clamp(48px,7vw,88px);
+
+    line-height:.92;
+
+    letter-spacing:-5px;
+
+    margin:
+        25px 0;
+}
+
+.hero h1 span{
+
+    color:var(--green);
+
+    text-shadow:
+        0 0 35px rgba(0,255,136,.12);
+}
+
+.hero-description{
+
+    max-width:680px;
+
+    color:var(--muted);
+
+    font-size:17px;
+
+    line-height:1.75;
+}
+
+.hero-buttons{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+    margin-top:30px;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:9px;
+
+    min-height:45px;
+
+    padding:
+        0 18px;
+
+    border-radius:10px;
+
+    border:
+        1px solid var(--border);
+
+    background:var(--panel);
+
+    color:var(--white);
+
+    text-decoration:none;
+
+    font-size:13px;
+
+    font-weight:900;
+
+    transition:.2s;
+}
+
+.btn:hover{
+
+    transform:
+        translateY(-2px);
+
+    border-color:
+        var(--border2);
+}
+
+.btn-primary{
+
+    background:var(--green);
+
+    color:#00150b;
+
+    border-color:var(--green);
+
+    box-shadow:
+        0 10px 35px
+        rgba(0,255,136,.12);
+}
+
+.btn-primary:hover{
+
+    box-shadow:
+        0 15px 45px
+        rgba(0,255,136,.22);
+}
+
+/* =========================================================
+   HERO TERMINAL CARD
+========================================================= */
+
+.hero-terminal{
+
+    position:relative;
+
+    background:
+        linear-gradient(
+            145deg,
+            #0c151a,
+            #05080b
+        );
+
+    border:
+        1px solid var(--border);
+
+    border-radius:20px;
+
+    padding:20px;
+
+    box-shadow:var(--shadow);
+
+    overflow:hidden;
+}
+
+.hero-terminal::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:240px;
+
+    height:240px;
+
+    top:-140px;
+
+    right:-100px;
+
+    border-radius:50%;
+
+    background:
+        rgba(0,255,136,.08);
+
+    filter:blur(10px);
+}
+
+.window-header{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    padding-bottom:15px;
+
+    border-bottom:
+        1px solid var(--border);
+}
+
+.window-dot{
+
+    width:9px;
+
+    height:9px;
+
+    border-radius:50%;
+
+    background:#27343a;
+}
+
+.window-title{
+
+    margin-left:auto;
+
+    color:var(--muted2);
+
+    font:
+        11px monospace;
+}
+
+.hero-code{
+
+    padding-top:20px;
+
+    font:
+        13px/1.9
+        "Courier New",
+        monospace;
+
+    color:#aabbb5;
+}
+
+.green{
+    color:var(--green);
+}
+
+.cyan{
+    color:var(--cyan);
+}
+
+.blue{
+    color:var(--blue);
+}
+
+.gray{
+    color:#56666d;
+}
+
+.cursor{
+
+    display:inline-block;
+
+    width:8px;
+
+    height:15px;
+
+    vertical-align:-3px;
+
+    background:var(--green);
+
+    animation:
+        blink 1s infinite;
+}
+
+@keyframes blink{
+
+    50%{
+        opacity:0;
+    }
+
+}
+
+/* =========================================================
+   GLOBAL SECTIONS
+========================================================= */
+
+.section{
+
+    width:min(1200px,92%);
+
+    margin:auto;
+
+    padding:
+        80px 0;
+}
+
+.section-heading{
+
+    margin-bottom:30px;
+}
+
+.section-number{
+
+    color:var(--green);
+
+    font-size:11px;
+
+    font-weight:1000;
+
+    letter-spacing:2px;
+}
+
+.section-heading h2{
+
+    margin-top:8px;
+
+    font-size:
+        clamp(28px,4vw,38px);
+
+    letter-spacing:-1px;
+}
+
+.section-heading p{
+
+    margin-top:7px;
+
+    max-width:650px;
+
+    color:var(--muted);
+
+    line-height:1.6;
+}
+
+/* =========================================================
+   STUDY CARDS
+========================================================= */
+
+.study-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:15px;
+}
+
+.study-card{
+
+    position:relative;
+
+    padding:23px;
+
+    background:
+        linear-gradient(
+            180deg,
+            var(--panel2),
+            var(--panel)
+        );
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    transition:.25s;
+
+    overflow:hidden;
+}
+
+.study-card:hover{
+
+    transform:
+        translateY(-5px);
+
+    border-color:
+        var(--border2);
+
+    box-shadow:
+        0 18px 50px
+        rgba(0,0,0,.25);
+}
+
+.study-icon{
+
+    width:48px;
+
+    height:48px;
+
+    display:grid;
+
+    place-items:center;
+
+    border-radius:13px;
+
+    background:
+        rgba(0,255,136,.05);
+
+    border:
+        1px solid
+        rgba(0,255,136,.15);
+
+    font-size:23px;
+
+    margin-bottom:18px;
+}
+
+.study-card h3{
+
+    font-size:17px;
+
+    margin-bottom:9px;
+}
+
+.study-card p{
+
+    color:var(--muted);
+
+    font-size:13px;
+
+    line-height:1.65;
+}
+
+.study-progress{
+
+    margin-top:18px;
+}
+
+.progress-label{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    color:var(--muted2);
+
+    font-size:10px;
+
+    margin-bottom:7px;
+}
+
+.progress-track{
+
+    height:5px;
+
+    background:#111b20;
+
+    border-radius:99px;
+
+    overflow:hidden;
+}
+
+.progress-fill{
+
+    height:100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--green2),
+            var(--green)
+        );
+
+    border-radius:99px;
+}
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+.dashboard{
+
+    display:grid;
+
+    grid-template-columns:
+        1.25fr .75fr;
+
+    gap:16px;
+}
+
+.panel{
+
+    background:var(--panel);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    padding:23px;
+}
+
+.panel-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+    margin-bottom:20px;
+}
+
+.panel-header h3{
+
+    font-size:17px;
+}
+
+.online{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    color:var(--green);
+
+    font-size:10px;
+
+    font-weight:1000;
+}
+
+.online i{
+
+    width:7px;
+
+    height:7px;
+
+    border-radius:50%;
+
+    background:var(--green);
+
+    box-shadow:
+        0 0 10px var(--green);
+}
+
+.main-progress{
+
+    height:11px;
+
+    background:#111a1f;
+
+    border-radius:99px;
+
+    overflow:hidden;
+
+    border:
+        1px solid #18272e;
+}
+
+.main-progress-fill{
+
+    width:15%;
+
+    height:100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--green2),
+            var(--green)
+        );
+
+    border-radius:99px;
+
+    transition:
+        width .5s ease;
+}
+
+.progress-details{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-top:10px;
+
+    color:var(--muted);
+
+    font-size:12px;
+}
+
+.progress-details strong{
+
+    color:var(--green);
+}
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:10px;
+
+    margin-top:20px;
+}
+
+.stat{
+
+    background:#070c10;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:11px;
+
+    padding:15px;
+}
+
+.stat small{
+
+    color:var(--muted2);
+
+    font-size:9px;
+
+    font-weight:900;
+}
+
+.stat strong{
+
+    display:block;
+
+    color:var(--green);
+
+    font-size:23px;
+
+    margin-top:5px;
+}
+
+/* =========================================================
+   MISSIONS
+========================================================= */
+
+.mission{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:12px;
+
+    padding:13px 0;
+
+    border-bottom:
+        1px solid #132027;
+}
+
+.mission:last-child{
+
+    border-bottom:0;
+}
+
+.mission-check{
+
+    width:24px;
+
+    height:24px;
+
+    flex:none;
+
+    display:grid;
+
+    place-items:center;
+
+    border-radius:7px;
+
+    border:
+        1px solid #26373f;
+
+    background:#070d11;
+
+    color:transparent;
+
+    transition:.2s;
+}
+
+.mission.done .mission-check{
+
+    color:var(--green);
+
+    background:
+        rgba(0,255,136,.08);
+
+    border-color:
+        #2b6549;
+}
+
+.mission.done .mission-title{
+
+    color:#586968;
+
+    text-decoration:
+        line-through;
+}
+
+.mission-title{
+
+    font-size:13px;
+
+    font-weight:800;
+}
+
+.mission-meta{
+
+    margin-top:4px;
+
+    color:var(--muted2);
+
+    font-size:10px;
+}
+
+/* =========================================================
+   TERMINAL
+========================================================= */
+
+.terminal{
+
+    background:#020405;
+
+    border:
+        1px solid #1b2b32;
+
+    border-radius:
+        var(--radius);
+
+    overflow:hidden;
+
+    box-shadow:var(--shadow);
+}
+
+.terminal-top{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    padding:13px 15px;
+
+    background:#091015;
+
+    border-bottom:
+        1px solid #17252c;
+}
+
+.terminal-dot{
+
+    width:9px;
+
+    height:9px;
+
+    border-radius:50%;
+
+    background:#28363c;
+}
+
+.terminal-title{
+
+    margin-left:8px;
+
+    color:var(--muted2);
+
+    font:
+        11px monospace;
+}
+
+.terminal-output{
+
+    min-height:330px;
+
+    max-height:420px;
+
+    overflow-y:auto;
+
+    padding:20px;
+
+    font:
+        13px/1.8
+        "Courier New",
+        monospace;
+
+    color:#9caeaa;
+}
+
+.term-line{
+
+    white-space:pre-wrap;
+}
+
+.term-prompt{
+
+    color:var(--green);
+}
+
+.term-command{
+
+    color:#fff;
+}
+
+.term-success{
+
+    color:var(--green);
+}
+
+.term-info{
+
+    color:#62747b;
+}
+
+.terminal-input-row{
+
+    display:flex;
+
+    gap:8px;
+
+    margin-top:4px;
+}
+
+.terminal-input{
+
+    flex:1;
+
+    min-width:0;
+
+    background:transparent;
+
+    border:0;
+
+    outline:none;
+
+    color:#fff;
+
+    font:
+        13px "Courier New",
+        monospace;
+}
+
+.terminal-help{
+
+    padding:
+        0 20px 16px;
+
+    color:#4e6068;
+
+    font:
+        10px monospace;
+}
+
+/* =========================================================
+   SECURITY NOTICE
+========================================================= */
+
+.security-notice{
+
+    margin-top:18px;
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:13px;
+
+    padding:16px;
+
+    border:
+        1px solid
+        rgba(0,255,136,.15);
+
+    background:
+        rgba(0,255,136,.025);
+
+    border-radius:12px;
+}
+
+.security-icon{
+
+    font-size:20px;
+}
+
+.security-notice strong{
+
+    display:block;
+
+    color:var(--green);
+
+    font-size:12px;
+
+    margin-bottom:4px;
+}
+
+.security-notice p{
+
+    color:var(--muted);
+
+    font-size:11px;
+
+    line-height:1.6;
+}
+
+/* =========================================================
+   PROJECTS
+========================================================= */
+
+.project-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:15px;
+}
+
+.project{
+
+    position:relative;
+
+    padding:21px;
+
+    background:var(--panel);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    overflow:hidden;
+
+    transition:.25s;
+}
+
+.project:hover{
+
+    transform:
+        translateY(-4px);
+
+    border-color:
+        var(--border2);
+}
+
+.project::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:130px;
+
+    height:130px;
+
+    border-radius:50%;
+
+    top:-75px;
+
+    right:-60px;
+
+    background:
+        rgba(0,255,136,.045);
+}
+
+.project-tag{
+
+    display:inline-block;
+
+    padding:
+        5px 8px;
+
+    border-radius:6px;
+
+    background:
+        rgba(0,255,136,.06);
+
+    color:var(--green);
+
+    font-size:9px;
+
+    font-weight:1000;
+
+    margin-bottom:16px;
+}
+
+.project h3{
+
+    font-size:17px;
+
+    margin-bottom:8px;
+}
+
+.project p{
+
+    color:var(--muted);
+
+    font-size:12px;
+
+    line-height:1.65;
+}
+
+.project-bottom{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:18px;
+
+    color:var(--muted2);
+
+    font-size:9px;
+
+    font-weight:900;
+}
+
+.project-status{
+
+    color:var(--green);
+}
+
+/* =========================================================
+   ROADMAP
+========================================================= */
+
+.roadmap{
+
+    position:relative;
+
+    display:grid;
+
+    gap:14px;
+}
+
+.roadmap::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:19px;
+
+    top:20px;
+
+    bottom:20px;
+
+    width:1px;
+
+    background:
+        #1c352a;
+}
+
+.roadmap-step{
+
+    position:relative;
+
+    display:grid;
+
+    grid-template-columns:
+        40px 1fr;
+
+    gap:15px;
+}
+
+.roadmap-number{
+
+    width:40px;
+
+    height:40px;
+
+    display:grid;
+
+    place-items:center;
+
+    border-radius:50%;
+
+    background:#09130f;
+
+    border:
+        1px solid #28513c;
+
+    color:var(--green);
+
+    font-size:11px;
+
+    font-weight:1000;
+
+    z-index:2;
+}
+
+.roadmap-content{
+
+    padding:17px;
+
+    background:var(--panel);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:13px;
+}
+
+.roadmap-content h3{
+
+    font-size:15px;
+}
+
+.roadmap-content p{
+
+    color:var(--muted);
+
+    font-size:12px;
+
+    line-height:1.55;
+
+    margin-top:5px;
+}
+
+/* =========================================================
+   TOOLS
+========================================================= */
+
+.tools-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:12px;
+}
+
+.tool{
+
+    padding:18px;
+
+    border:
+        1px solid var(--border);
+
+    background:var(--panel);
+
+    border-radius:13px;
+
+    transition:.2s;
+}
+
+.tool:hover{
+
+    border-color:
+        var(--border2);
+
+    transform:
+        translateY(-3px);
+}
+
+.tool-icon{
+
+    font-size:23px;
+
+    margin-bottom:12px;
+}
+
+.tool h3{
+
+    font-size:14px;
+
+    margin-bottom:5px;
+}
+
+.tool p{
+
+    color:var(--muted);
+
+    font-size:11px;
+
+    line-height:1.5;
+}
+
+/* =========================================================
+   ACHIEVEMENTS
+========================================================= */
+
+.achievements{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:12px;
+}
+
+.achievement{
+
+    text-align:center;
+
+    padding:20px 12px;
+
+    background:var(--panel);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:13px;
+
+    opacity:.45;
+
+    transition:.25s;
+}
+
+.achievement.unlocked{
+
+    opacity:1;
+
+    border-color:
+        #315b45;
+
+    box-shadow:
+        0 0 25px
+        rgba(0,255,136,.04);
+}
+
+.achievement-icon{
+
+    font-size:28px;
+
+    margin-bottom:9px;
+
+    filter:grayscale(1);
+}
+
+.achievement.unlocked .achievement-icon{
+
+    filter:none;
+}
+
+.achievement h3{
+
+    font-size:12px;
+}
+
+.achievement p{
+
+    color:var(--muted2);
+
+    font-size:9px;
+
+    margin-top:4px;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer{
+
+    width:min(1200px,92%);
+
+    margin:auto;
+
+    padding:
+        35px 0 50px;
+
+    border-top:
+        1px solid var(--border);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:20px;
+
+    color:var(--muted2);
+
+    font-size:11px;
+
+    line-height:1.7;
+}
+
+footer strong{
+
+    color:var(--green);
+}
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast{
+
+    position:fixed;
+
+    right:18px;
+
+    bottom:18px;
+
+    z-index:5000;
+
+    max-width:280px;
+
+    padding:
+        13px 16px;
+
+    background:#0c1712;
+
+    border:
+        1px solid #28513c;
+
+    border-radius:10px;
+
+    color:#dfffee;
+
+    font-size:11px;
+
+    box-shadow:var(--shadow);
+
+    opacity:0;
+
+    transform:
+        translateY(15px);
+
+    pointer-events:none;
+
+    transition:.25s;
+}
+
+.toast.show{
+
+    opacity:1;
+
+    transform:
+        translateY(0);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1000px){
+
+    .hero{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .study-grid{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .tools-grid{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .dashboard{
+
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:700px){
+
+    .navbar{
+
+        min-height:64px;
+    }
+
+    nav{
+
+        display:none;
+
+        position:absolute;
+
+        left:4%;
+
+        right:4%;
+
+        top:70px;
+
+        padding:8px;
+
+        background:#091015;
+
+        border:
+            1px solid var(--border);
+
+        border-radius:12px;
+
+        box-shadow:var(--shadow);
+    }
+
+    nav.open{
+
+        display:grid;
+    }
+
+    nav a{
+
+        padding:13px;
+    }
+
+    .menu-button{
+
+        display:block;
+    }
+
+    .hero{
+
+        width:90%;
+
+        padding:
+            55px 0;
+    }
+
+    .hero h1{
+
+        letter-spacing:-3px;
+    }
+
+    .section{
+
+        width:90%;
+
+        padding:
+            60px 0;
+    }
+
+    .study-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .project-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .tools-grid{
+
+        grid-template-columns:1fr 1fr;
+    }
+
+    .achievements{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .stats{
+
+        grid-template-columns:
+            repeat(3,1fr);
+    }
+
+    footer{
+
+        display:block;
+    }
+
+    footer div+div{
+
+        margin-top:7px;
+    }
+
+}
+
+@media(max-width:420px){
+
+    .tools-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .hero-buttons{
+
+        flex-direction:column;
+    }
+
+    .btn{
+
+        width:100%;
+    }
+
+}
+
+/* =========================================================
+   EXTRA CYBER EFFECTS
+========================================================= */
+
+.scanline{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:3000;
+
+    opacity:.025;
+
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 3px,
+            #fff 4px
+        );
+}
+
+.glow{
+
+    color:var(--green);
+
+    text-shadow:
+        0 0 14px
+        rgba(0,255,136,.25);
+}
+
+.hidden{
+
+    display:none !important;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =====================================================
+     LOADING
+===================================================== -->
+
+<div id="loader">
+
+    <div class="loader-logo">
+        JOTINHA CYBER
+    </div>
+
+    <div class="loader-text">
+        INITIALIZING CYBERLAB...
+    </div>
+
+    <div class="loader-bar">
+        <div class="loader-progress"></div>
+    </div>
+
+</div>
+
+<div class="scanline"></div>
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header>
+
+<div class="navbar">
+
+    <a href="#inicio" class="logo">
+
+        <div class="logo-symbol">
+            &lt;/&gt;
+        </div>
+
+        <div class="logo-name">
+            JOTINHA<span>CYBER</span>
+        </div>
+
+    </a>
+
+    <nav id="navigation">
+
+        <a href="#inicio" class="active">
+            Início
+        </a>
+
+        <a href="#estudos">
+            Estudos
+        </a>
+
+        <a href="#dashboard">
+            Dashboard
+        </a>
+
+        <a href="#lab">
+            Terminal
+        </a>
+
+        <a href="#projetos">
+            Projetos
+        </a>
+
+        <a href="#roadmap">
+            Roadmap
+        </a>
+
+    </nav>
+
+    <button
+        class="menu-button"
+        id="menuButton"
+        aria-label="Abrir menu">
+
+        ☰
+
+    </button>
+
+</div>
+
+</header>
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero" id="inicio">
+
+<div>
+
+    <div class="hero-badge">
+
+        <span class="live-dot"></span>
+
+        CYBERSECURITY LEARNING LAB
+
+    </div>
+
+    <h1>
+
+        Aprenda.<br>
+
+        <span>Teste.</span><br>
+
+        Proteja.
+
+    </h1>
+
+    <p class="hero-description">
+
+        Bem-vindo ao Jotinha CyberLab.
+        Um laboratório pessoal para estudar
+        programação, Linux, redes, desenvolvimento
+        web e fundamentos de cibersegurança
+        de forma prática e responsável.
+
+    </p>
+
+    <div class="hero-buttons">
+
+        <a
+            href="#estudos"
+            class="btn btn-primary">
+
+            🚀 COMEÇAR ESTUDOS
+
+        </a>
+
+        <a
+            href="#lab"
+            class="btn">
+
+            &gt;_ ABRIR TERMINAL
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="hero-terminal">
+
+    <div class="window-header">
+
+        <span class="window-dot"></span>
+        <span class="window-dot"></span>
+        <span class="window-dot"></span>
+
+        <span class="window-title">
+            jotinha@cyberlab:~
+        </span>
+
+    </div>
+
+
+    <div class="hero-code">
+
+        <div>
+            <span class="green">$</span>
+            whoami
+        </div>
+
+        <div class="cyan">
+            estudante@jotinha-cyberlab
+        </div>
+
+        <br>
+
+        <div>
+            <span class="green">$</span>
+            cyberlab.status()
+        </div>
+
+        <div>
+            <span class="green">
+                [ONLINE]
+            </span>
+            learning environment
+        </div>
+
+        <div>
+            <span class="green">
+                [ACTIVE]
+            </span>
+            cybersecurity track
+        </div>
+
+        <div>
+            <span class="gray">
+                [MODE]
+            </span>
+            educational
+        </div>
+
+        <div>
+            <span class="gray">
+                [ACCESS]
+            </span>
+            authorized only
+        </div>
+
+        <br>
+
+        <div>
+            <span class="green">$</span>
+            echo "keep learning"
+            <span class="cursor"></span>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     ESTUDOS
+===================================================== -->
+
+<section class="section" id="estudos">
+
+<div class="section-heading">
+
+    <div class="section-number">
+        01 / FUNDAMENTOS
+    </div>
+
+    <h2>
+        Trilha de estudos
+    </h2>
+
+    <p>
+        Construa sua base técnica antes de avançar
+        para assuntos mais complexos.
+    </p>
+
+</div>
+
+
+<div class="study-grid">
+
+
+<!-- PYTHON -->
+
+<div class="study-card">
+
+    <div class="study-icon">
+        🐍
+    </div>
+
+    <h3>
+        Python
+    </h3>
+
+    <p>
+        Lógica, variáveis, condições, loops,
+        funções, arquivos, módulos e automação.
+    </p>
+
+    <div class="study-progress">
+
+        <div class="progress-label">
+
+            <span>
+                PROGRESSO
+            </span>
+
+            <span>
+                20%
+            </span>
+
+        </div>
+
+        <div class="progress-track">
+
+            <div
+                class="progress-fill"
+                style="width:20%">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- WEB -->
+
+<div class="study-card">
+
+    <div class="study-icon">
+        🌐
+    </div>
+
+    <h3>
+        Web
+    </h3>
+
+    <p>
+        HTML, CSS, JavaScript, HTTP, APIs,
+        formulários e funcionamento de aplicações.
+    </p>
+
+    <div class="study-progress">
+
+        <div class="progress-label">
+
+            <span>
+                PROGRESSO
+            </span>
+
+            <span>
+                35%
+            </span>
+
+        </div>
+
+        <div class="progress-track">
+
+            <div
+                class="progress-fill"
+                style="width:35%">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- LINUX -->
+
+<div class="study-card">
+
+    <div class="study-icon">
+        🐧
+    </div>
+
+    <h3>
+        Linux
+    </h3>
+
+    <p>
+        Terminal, diretórios, permissões,
+        processos, usuários e administração.
+    </p>
+
+    <div class="study-progress">
+
+        <div class="progress-label">
+
+            <span>
+                PROGRESSO
+            </span>
+
+            <span>
+                10%
+            </span>
+
+        </div>
+
+        <div class="progress-track">
+
+            <div
+                class="progress-fill"
+                style="width:10%">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- CYBER -->
+
+<div class="study-card">
+
+    <div class="study-icon">
+        🛡️
+    </div>
+
+    <h3>
+        Cybersecurity
+    </h3>
+
+    <p>
+        Redes, autenticação, vulnerabilidades,
+        defesa e segurança de aplicações.
+    </p>
+
+    <div class="study-progress">
+
+        <div class="progress-label">
+
+            <span>
+                PROGRESSO
+            </span>
+
+            <span>
+                5%
+            </span>
+
+        </div>
+
+        <div class="progress-track">
+
+            <div
+                class="progress-fill"
+                style="width:5%">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     DASHBOARD
+===================================================== -->
+
+<section class="section" id="dashboard">
+
+<div class="section-heading">
+
+    <div class="section-number">
+        02 / DASHBOARD
+    </div>
+
+    <h2>
+        Painel do laboratório
+    </h2>
+
+    <p>
+        Seu centro de controle de estudos.
+    </p>
+
+</div>
+
+
+<div class="dashboard">
+
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h3>
+            Progresso geral
+        </h3>
+
+        <div class="online">
+
+            <i></i>
+
+            ONLINE
+
+        </div>
+
+    </div>
+
+
+    <div class="main-progress">
+
+        <div
+            class="main-progress-fill"
+            id="mainProgress">
+        </div>
+
+    </div>
+
+
+    <div class="progress-details">
+
+        <span>
+            Nível iniciante
+        </span>
+
+        <strong id="progressNumber">
+            15%
+        </strong>
+
+    </div>
+
+
+    <div class="stats">
+
+        <div class="stat">
+
+            <small>
+                MÓDULOS
+            </small>
+
+            <strong>
+                04
+            </strong>
+
+        </div>
+
+        <div class="stat">
+
+            <small>
+                PROJETOS
+            </small>
+
+            <strong>
+                03
+            </strong>
+
+        </div>
+
+        <div class="stat">
+
+            <small>
+                LABS
+            </small>
+
+            <strong>
+                02
+            </strong>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h3>
+            Missões de hoje
+        </h3>
+
+    </div>
+
+
+    <div
+        class="mission"
+        data-mission="1">
+
+        <button
+            class="mission-check"
+            onclick="completeMission(this)">
+
+            ✓
+
+        </button>
+
+        <div>
+
+            <div class="mission-title">
+                Revisar fundamentos de HTTP
+            </div>
+
+            <div class="mission-meta">
+                WEB • 20 MIN
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="mission"
+        data-mission="2">
+
+        <button
+            class="mission-check"
+            onclick="completeMission(this)">
+
+            ✓
+
+        </button>
+
+        <div>
+
+            <div class="mission-title">
+                Praticar comandos Linux
+            </div>
+
+            <div class="mission-meta">
+                LINUX • 25 MIN
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="mission"
+        data-mission="3">
+
+        <button
+            class="mission-check"
+            onclick="completeMission(this)">
+
+            ✓
+
+        </button>
+
+        <div>
+
+            <div class="mission-title">
+                Criar um projeto HTML
+            </div>
+
+            <div class="mission-meta">
+                WEB • 30 MIN
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     TERMINAL
+===================================================== -->
+
+<section class="section" id="lab">
+
+<div class="section-heading">
+
+    <div class="section-number">
+        03 / LABORATÓRIO
+    </div>
+
+    <h2>
+        Cyber Terminal
+    </h2>
+
+    <p>
+        Um terminal visual para praticar conceitos
+        e comandos fictícios dentro do próprio site.
+    </p>
+
+</div>
+
+
+<div class="terminal">
+
+    <div class="terminal-top">
+
+        <span class="terminal-dot"></span>
+
+        <span class="terminal-dot"></span>
+
+        <span class="terminal-dot"></span>
+
+        <span class="terminal-title">
+            jotinha@cyberlab:~
+        </span>
+
+    </div>
+
+
+    <div
+        class="terminal-output"
+        id="terminalOutput">
+
+
+        <div class="term-line">
+
+            <span class="term-prompt">
+                $
+            </span>
+
+            <span class="term-command">
+                whoami
+            </span>
+
+        </div>
+
+
+        <div class="term-line term-success">
+
+            estudante@jotinha-cyberlab
+
+        </div>
+
+
+        <div class="term-line">
+
+            <span class="term-prompt">
+                $
+            </span>
+
+            <span class="term-command">
+                status
+            </span>
+
+        </div>
+
+
+        <div class="term-line term-success">
+
+            [OK]
+            Laboratório online
+
+        </div>
+
+
+        <div class="term-line term-success">
+
+            [OK]
+            Ambiente educacional ativo
+
+        </div>
+
+
+        <div class="term-line term-info">
+
+            [INFO]
+            Execução externa desativada
+
+        </div>
+
+
+        <div class="term-line term-info">
+
+            [INFO]
+            Digite "help" para comandos.
+
+        </div>
+
+
+        <div class="terminal-input-row">
+
+            <span class="term-prompt">
+                $
+            </span>
+
+            <input
+                id="terminalInput"
+                class="terminal-input"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="digite help">
+
+        </div>
+
+
+    </div>
+
+
+    <div class="terminal-help">
+
+        help • clear • whoami • status • date •
+        projects • roadmap • xp
+
+    </div>
+
+</div>
+
+
+<div class="security-notice">
+
+    <div class="security-icon">
+        🛡️
+    </div>
+
+    <div>
+
+        <strong>
+            AMBIENTE EDUCACIONAL
+        </strong>
+
+        <p>
+            Este terminal é uma simulação local.
+            As funções do site não executam comandos
+            externos nem acessam sistemas de terceiros.
+            Use seus estudos somente em ambientes
+            próprios ou autorizados.
+        </p>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     PROJETOS
+===================================================== -->
+
+<section class="section" id="projetos">
+
+<div class="section-heading">
+
+    <div class="section-number">
+        04 / PORTFÓLIO
+    </div>
+
+    <h2>
+        Projetos do CyberLab
+    </h2>
+
+    <p>
+        Transforme conhecimento em projetos que
+        podem fazer parte do seu portfólio.
+    </p>
+
+</div>
+
+
+<div class="project-grid">
+
+
+<div class="project">
+
+    <span class="project-tag">
+        WEB
+    </span>
+
+    <h3>
+        Secure Login Lab
+    </h3>
+
+    <p>
+        Projeto educacional para estudar
+        formulários, validação, autenticação
+        e boas práticas de segurança.
+    </p>
+
+    <div class="project-bottom">
+
+        <span>
+            STATUS
+        </span>
+
+        <span class="project-status">
+            DESENVOLVIMENTO
+        </span>
+
+    </div>
+
+</div>
+
+
+<div class="project">
+
+    <span class="project-tag">
+        PYTHON
+    </span>
+
+    <h3>
+        Cyber Toolkit
+    </h3>
+
+    <p>
+        Coleção de pequenos programas locais
+        para praticar lógica, arquivos e automação.
+    </p>
+
+    <div class="project-bottom">
+
+        <span>
+            STATUS
+        </span>
+
+        <span class="project-status">
+            PLANEJADO
+        </span>
+
+    </div>
+
+</div>
+
+
+<div class="project">
+
+    <span class="project-tag">
+        NETWORK
+    </span>
+
+    <h3>
+        Network Lab
+    </h3>
+
+    <p>
+        Laboratório controlado para aprender
+        IP, portas, protocolos e diagnóstico.
+    </p>
+
+    <div class="project-bottom">
+
+        <span>
+            STATUS
+        </span>
+
+        <span class="project-status">
+            PLANEJADO
+        </span>
+
+    </div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     ROADMAP
+===================================================== -->
+
+<section class="section" id="roadmap">
+
+<div class="section-heading">
+
+    <div class="section-number">
+        05 / ROADMAP
+    </div>
+
+    <h2>
+        Do zero ao profissional
+    </h2>
+
+    <p>
+        Uma sequência para construir fundamentos
+        antes de avançar para especializações.
+    </p>
+
+</div>
+
+
+<div class="roadmap">
+
+
+<div class="roadmap-step">
+
+    <div class="roadmap-number">
+        01
+    </div>
+
+    <div class="roadmap-content">
+
+        <h3>
+            Programação
+        </h3>
+
+        <p>
+            Lógica, Python, estruturas de dados,
+            Git e pequenos projetos.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="roadmap-step">
+
+    <div class="roadmap-number">
+        02
+    </div>
+
+    <div class="roadmap-content">
+
+        <h3>
+            Web & Sistemas
+        </h3>
+
+        <p>
+            HTML, CSS, JavaScript, HTTP,
+            Linux e funcionamento de aplicações.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="roadmap-step">
+
+    <div class="roadmap-number">
+        03
+    </div>
+
+    <div class="roadmap-content">
+
+        <h3>
+            Redes
+        </h3>
+
+        <p>
+            TCP/IP, DNS, portas, protocolos,
+            roteamento e diagnóstico.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="roadmap-step">
+
+    <div class="roadmap-number">
+        04
+    </div>
+
+    <div class="roadmap-content">
+
+        <h3>
+            Segurança
+        </h3>
+
+        <p>
+            Autenticação, criptografia,
+            vulnerabilidades, defesa e segurança web.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="roadmap-step">
+
+    <div class="roadmap-number">
+        05
+    </div>
+
+    <div class="roadmap-content">
+
+        <h3>
+            Laboratórios
+        </h3>
+
+        <p>
+            Prática em ambientes próprios,
+            CTFs educacionais e plataformas autorizadas.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="roadmap-step">
+
+    <div class="roadmap-number">
+        06
+    </div>
+
+    <div class="roadmap-content">
+
+        <h3>
+            Especialização
+        </h3>
+
+        <p>
+            Escolha uma área: defesa, segurança web,
+            redes, cloud, análise ou segurança de software.
+        </p>
+
+    </div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     FERRAMENTAS
+===================================================== -->
+
+<section class="section">
+
+<div class="section-heading">
+
+    <div class="section-number">
+        06 / STACK
+    </div>
+
+    <h2>
+        Arsenal de estudos
+    </h2>
+
+    <p>
+        Tecnologias que você pode aprender ao longo
+        da sua evolução.
+    </p>
+
+</div>
+
+
+<div class="tools-grid">
+
+
+<div class="tool">
+
+    <div class="tool-icon">
+        🐍
+    </div>
+
+    <h3>
+        Python
+    </h3>
+
+    <p>
+        Programação e automação.
+    </p>
+
+</div>
+
+
+<div class="tool">
+
+    <div class="tool-icon">
+        🌐
+    </div>
+
+    <h3>
+        HTML / CSS
+    </h3>
+
+    <p>
+        Estrutura e interface web.
+    </p>
+
+</div>
+
+
+<div class="tool">
+
+    <div class="tool-icon">
+        ⚡
+    </div>
+
+    <h3>
+        JavaScript
+    </h3>
+
+    <p>
+        Interatividade e aplicações.
+    </p>
+
+</div>
+
+
+<div class="tool">
+
+    <div class="tool-icon">
+        🐧
+    </div>
+
+    <h3>
+        Linux
+    </h3>
+
+    <p>
+        Sistemas e terminal.
+    </p>
+
+</div>
+
+
+<div class="tool">
+
+    <div class="tool-icon">
+        🔗
+    </div>
+
+    <h3>
+        Git
+    </h3>
+
+    <p>
+        Controle de versões.
+    </p>
+
+</div>
+
+
+<div class="tool">
+
+    <div class="tool-icon">
+        🌍
+    </div>
+
+    <h3>
+        Redes
+    </h3>
+
+    <p>
+        TCP/IP e protocolos.
+    </p>
+
+</div>
+
+
+<div class="tool">
+
+    <div class="tool-icon">
+        🔐
+    </div>
+
+    <h3>
+        Criptografia
+    </h3>
+
+    <p>
+        Proteção de informações.
+    </p>
+
+</div>
+
+
+<div class="tool">
+
+    <div class="tool-icon">
+        🛡️
+    </div>
+
+    <h3>
+        Segurança Web
+    </h3>
+
+    <p>
+        Defesa de aplicações.
+    </p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     CONQUISTAS
+===================================================== -->
+
+<section class="section">
+
+<div class="section-heading">
+
+    <div class="section-number">
+        07 / CONQUISTAS
+    </div>
+
+    <h2>
+        Achievements
+    </h2>
+
+    <p>
+        Complete seus estudos para desbloquear
+        novas conquistas.
+    </p>
+
+</div>
+
+
+<div class="achievements">
+
+
+<div class="achievement unlocked">
+
+    <div class="achievement-icon">
+        🚀
+    </div>
+
+    <h3>
+        PRIMEIRO PASSO
+    </h3>
+
+    <p>
+        Criou o CyberLab
+    </p>
+
+</div>
+
+
+<div class="achievement">
+
+    <div class="achievement-icon">
+        🐍
+    </div>
+
+    <h3>
+        PYTHON
+    </h3>
+
+    <p>
+        Complete Python
+    </p>
+
+</div>
+
+
+<div class="achievement">
+
+    <div class="achievement-icon">
+        🐧
+    </div>
+
+    <h3>
+        LINUX
+    </h3>
+
+    <p>
+        Domine o terminal
+    </p>
+
+</div>
+
+
+<div class="achievement">
+
+    <div class="achievement-icon">
+        🛡️
+    </div>
+
+    <h3>
+        CYBER
+    </h3>
+
+    <p>
+        Complete fundamentos
+    </p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+<div>
+
+    © <span id="year"></span>
+
+    <strong>
+        Jotinha CyberLab
+    </strong>
+
+</div>
+
+<div>
+
+    <strong>
+        LEARN.
+    </strong>
+
+    BUILD.
+
+    SECURE.
+
+</div>
+
+</footer>
+
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div
+    class="toast"
+    id="toast">
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   JOTINHA CYBERLAB
+   JAVASCRIPT
+========================================================= */
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+window.addEventListener("load", () => {
+
+    setTimeout(() => {
+
+        document
+            .getElementById("loader")
+            .classList
+            .add("hidden");
+
+    },1800);
+
+});
+
+
+/* =========================================================
+   ANO AUTOMÁTICO
+========================================================= */
+
+document
+    .getElementById("year")
+    .textContent =
+    new Date().getFullYear();
+
+
+/* =========================================================
+   MENU MOBILE
+========================================================= */
+
+const menuButton =
+    document.getElementById("menuButton");
+
+const navigation =
+    document.getElementById("navigation");
+
+
+menuButton.addEventListener(
+    "click",
+    () => {
+
+        navigation.classList.toggle("open");
+
+    }
+);
+
+
+document
+    .querySelectorAll("nav a")
+    .forEach(link => {
+
+        link.addEventListener(
+            "click",
+            () => {
+
+                navigation
+                    .classList
+                    .remove("open");
+
+            }
+        );
+
+    });
+
+
+/* =========================================================
+   PROGRESSO
+========================================================= */
+
+let progress =
+    Number(
+        localStorage.getItem(
+            "jotinhaProgress"
+        )
+    ) || 15;
+
+
+function updateProgress(){
+
+    progress =
+        Math.max(
+            0,
+            Math.min(
+                100,
+                progress
+            )
+        );
+
+
+    document
+        .getElementById("mainProgress")
+        .style
+        .width =
+        progress + "%";
+
+
+    document
+        .getElementById("progressNumber")
+        .textContent =
+        progress + "%";
+
+
+    localStorage.setItem(
+        "jotinhaProgress",
+        progress
+    );
+
+}
+
+
+updateProgress();
+
+
+/* =========================================================
+   MISSÕES
+========================================================= */
+
+const missions =
+    document.querySelectorAll(
+        ".mission"
+    );
+
+
+const savedMissions =
+    JSON.parse(
+        localStorage.getItem(
+            "jotinhaMissions"
+        ) || "{}"
+    );
+
+
+missions.forEach(mission => {
+
+    const id =
+        mission.dataset.mission;
+
+    if(savedMissions[id]){
+
+        mission.classList.add("done");
+
+    }
+
+});
+
+
+function completeMission(button){
+
+    const mission =
+        button.closest(".mission");
+
+    const id =
+        mission.dataset.mission;
+
+
+    const done =
+        mission.classList.toggle("done");
+
+
+    const data =
+        JSON.parse(
+            localStorage.getItem(
+                "jotinhaMissions"
+            ) || "{}"
+        );
+
+
+    data[id] = done;
+
+
+    localStorage.setItem(
+        "jotinhaMissions",
+        JSON.stringify(data)
+    );
+
+
+    if(done){
+
+        progress =
+            Math.min(
+                100,
+                progress + 5
+            );
+
+        showToast(
+            "MISSÃO CONCLUÍDA • +5% XP"
+        );
+
+    }else{
+
+        progress =
+            Math.max(
+                0,
+                progress - 5
+            );
+
+        showToast(
+            "MISSÃO REABERTA"
+        );
+
+    }
+
+
+    updateProgress();
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+let toastTimer;
+
+
+function showToast(message){
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.textContent =
+        message;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(
+            () => {
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            2300
+        );
+
+}
+
+
+/* =========================================================
+   TERMINAL
+========================================================= */
+
+const terminalInput =
+    document.getElementById(
+        "terminalInput"
+    );
+
+
+const terminalOutput =
+    document.getElementById(
+        "terminalOutput"
+    );
+
+
+function addTerminalLine(
+    text,
+    className=""
+){
+
+    const line =
+        document.createElement(
+            "div"
+        );
+
+
+    line.className =
+        "term-line " +
+        className;
+
+
+    line.textContent =
+        text;
+
+
+    const inputRow =
+        terminalOutput
+            .querySelector(
+                ".terminal-input-row"
+            );
+
+
+    terminalOutput.insertBefore(
+        line,
+        inputRow
+    );
+
+
+    terminalOutput.scrollTop =
+        terminalOutput.scrollHeight;
+
+}
+
+
+/* =========================================================
+   TERMINAL COMMANDS
+========================================================= */
+
+function runCommand(command){
+
+    const cmd =
+        command
+            .trim()
+            .toLowerCase();
+
+
+    if(!cmd){
+
+        return;
+
+    }
+
+
+    addTerminalLine(
+        "$ " + command,
+        "term-command"
+    );
+
+
+    if(cmd === "help"){
+
+        addTerminalLine(
+            "Comandos disponíveis:",
+            "term-info"
+        );
+
+        addTerminalLine(
+            "help      - mostra ajuda",
+            "term-info"
+        );
+
+        addTerminalLine(
+            "clear     - limpa terminal",
+            "term-info"
+        );
+
+        addTerminalLine(
+            "whoami    - usuário",
+            "term-info"
+        );
+
+        addTerminalLine(
+            "status    - status do lab",
+            "term-info"
+        );
+
+        addTerminalLine(
+            "date      - data local",
+            "term-info"
+        );
+
+        addTerminalLine(
+            "projects  - projetos",
+            "term-info"
+        );
+
+        addTerminalLine(
+            "roadmap   - trilha",
+            "term-info"
+        );
+
+        addTerminalLine(
+            "xp        - progresso",
+            "term-info"
+        );
+
+        return;
+
+    }
+
+
+    if(cmd === "clear"){
+
+        terminalOutput
+            .querySelectorAll(
+                ".term-line"
+            )
+            .forEach(
+                line =>
+                    line.remove()
+            );
+
+        return;
+
+    }
+
+
+    if(cmd === "whoami"){
+
+        addTerminalLine(
+            "estudante@jotinha-cyberlab",
+            "term-success"
+        );
+
+        return;
+
+    }
+
+
+    if(cmd === "status"){
+
+        addTerminalLine(
+            "[OK] LABORATÓRIO ONLINE",
+            "term-success"
+        );
+
+        addTerminalLine(
+            "[OK] MODO EDUCACIONAL ATIVO",
+            "term-success"
+        );
+
+        addTerminalLine(
+            "[OK] EXECUÇÃO EXTERNA DESATIVADA",
+            "term-success"
+        );
+
+        addTerminalLine(
+            "[INFO] AMBIENTE LOCAL",
+            "term-info"
+        );
+
+        return;
+
+    }
+
+
+    if(cmd === "date"){
+
+        addTerminalLine(
+            new Date()
+                .toLocaleString(
+                    "pt-BR"
+                ),
+            "term-success"
+        );
+
+        return;
+
+    }
+
+
+    if(cmd === "projects"){
+
+        addTerminalLine(
+            "01  Secure Login Lab    [DEV]",
+            "term-info"
+        );
+
+        addTerminalLine(
+            "02  Cyber Toolkit       [PLAN]",
+            "term-info"
+        );
+
+        addTerminalLine(
+            "03  Network Lab         [PLAN]",
+            "term-info"
+        );
+
+        return;
+
+    }
+
+
+    if(cmd === "roadmap"){
+
+        addTerminalLine(
+            "01 Programação",
+            "term-info"
+        );
+
+        addTerminalLine(
+            "02 Web & Sistemas",
+            "term-info"
+        );
+
+        addTerminalLine(
+            "03 Redes",
+            "term-info"
+        );
+
+        addTerminalLine(
+            "04 Segurança",
+            "term-info"
+        );
+
+        addTerminalLine(
+            "05 Laboratórios",
+            "term-info"
+        );
+
+        addTerminalLine(
+            "06 Especialização",
+            "term-info"
+        );
+
+        return;
+
+    }
+
+
+    if(cmd === "xp"){
+
+        addTerminalLine(
+            "XP ATUAL: " +
+            progress +
+            "%",
+            "term-success"
+        );
+
+        return;
+
+    }
+
+
+    addTerminalLine(
+        "comando não reconhecido.",
+        "term-info"
+    );
+
+    addTerminalLine(
+        "Digite 'help' para ver os comandos.",
+        "term-info"
+    );
+
+}
+
+
+terminalInput.addEventListener(
+    "keydown",
+    event => {
+
+        if(
+            event.key ===
+            "Enter"
+        ){
+
+            runCommand(
+                terminalInput.value
+            );
+
+            terminalInput.value =
+                "";
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   FOCAR TERMINAL
+========================================================= */
+
+document
+    .querySelector(".terminal")
+    .addEventListener(
+        "click",
+        () => {
+
+            terminalInput.focus();
+
+        }
+    );
+
+
+/* =========================================================
+   NAVEGAÇÃO ATIVA
+========================================================= */
+
+const sections =
+    document.querySelectorAll(
+        "section[id]"
+    );
+
+
+const navLinks =
+    document.querySelectorAll(
+        "nav a"
+    );
+
+
+const observer =
+    new IntersectionObserver(
+        entries => {
+
+            entries.forEach(
+                entry => {
+
+                    if(
+                        entry.isIntersecting
+                    ){
+
+                        navLinks
+                            .forEach(
+                                link => {
+
+                                    link.classList.toggle(
+                                        "active",
+
+                                        link.getAttribute(
+                                            "href"
+                                        ) ===
+                                        "#" +
+                                        entry.target.id
+                                    );
+
+                                }
+                            );
+
+                    }
+
+                }
+            );
+
+        },
+        {
+            rootMargin:
+                "-35% 0px -55% 0px"
+        }
+    );
+
+
+sections.forEach(
+    section =>
+        observer.observe(
+            section
+        )
+);
+
+
+/* =========================================================
+   TECLA "/" FOCUSA TERMINAL
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if(
+            event.key === "/" &&
+            document.activeElement.tagName !== "INPUT"
+        ){
+
+            event.preventDefault();
+
+            document
+                .getElementById(
+                    "lab"
+                )
+                .scrollIntoView({
+                    behavior:"smooth"
+                });
+
+            setTimeout(
+                () =>
+                    terminalInput.focus(),
+                500
+            );
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   CONSOLE MESSAGE
+========================================================= */
+
+console.log(
+    "%c JOTINHA CYBERLAB ",
+    "background:#00ff88;color:#00150b;font-weight:bold;padding:8px;"
+);
+
+console.log(
+    "Laboratório educacional carregado."
+);
+
+console.log(
+    "Use conhecimento com responsabilidade."
+);
+
+
+/* =========================================================
+   FIM
+========================================================= */
+
+</script>
+
+</body>
+
+</html>
